@@ -858,8 +858,8 @@ main li a:active,
   top: 3%;
   left: 4%;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--red));
-  animation: shapeFloat 7s ease-in-out infinite;
+  background: conic-gradient(var(--gold-light) 0 25%, var(--red) 25% 50%, var(--gold) 50% 75%, var(--red-dark) 75% 100%);
+  animation: shapeFloat 8s linear infinite;
 }
 /* trikampis – sukasi (Rotating) */
 .shape-triangle {
@@ -880,7 +880,7 @@ main li a:active,
   left: 12%;
   border: 4px solid var(--gold);
   border-radius: 8px;
-  animation: shapeScale 5s ease-in-out infinite alternate;
+  animation: shapeScale 6s ease-in-out infinite;
 }
 /* žiedas – plūduriuoja kita kryptimi */
 .shape-ring {
@@ -888,24 +888,27 @@ main li a:active,
   height: 120px;
   bottom: 2%;
   right: 8%;
-  border: 8px solid var(--red);
+  border: 8px dashed var(--red);
   border-radius: 50%;
-  animation: shapeFloatSide 9s ease-in-out infinite;
+  animation: shapeFloatSide 12s linear infinite;
 }
-@keyframes shapeFloat {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50%      { transform: translateY(-30px) translateX(14px); }
+@keyframes shapeFloat {                 /* apskritimas: plūduriuoja + sukasi pagal laikrodį */
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(14px, -30px) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
 }
-@keyframes shapeFloatSide {
-  0%, 100% { transform: translateX(0) translateY(0); }
-  50%      { transform: translateX(-26px) translateY(18px); }
+@keyframes shapeFloatSide {             /* žiedas: plūduriuoja + sukasi prieš laikrodį */
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(-26px, 18px) rotate(-180deg); }
+  100% { transform: translate(0, 0) rotate(-360deg); }
 }
-@keyframes shapeSpin {
+@keyframes shapeSpin {                  /* trikampis: sukasi */
   to { transform: rotate(360deg); }
 }
-@keyframes shapeScale {
-  from { transform: scale(0.6) rotate(0deg); }
-  to   { transform: scale(1.4) rotate(45deg); }
+@keyframes shapeScale {                 /* kvadratas: didėja/mažėja + sukasi */
+  0%   { transform: scale(0.6) rotate(0deg); }
+  50%  { transform: scale(1.4) rotate(180deg); }
+  100% { transform: scale(0.6) rotate(360deg); }
 }
 @media (max-width: 768px) {
   .about-shapes .shape { opacity: 0.18; }
