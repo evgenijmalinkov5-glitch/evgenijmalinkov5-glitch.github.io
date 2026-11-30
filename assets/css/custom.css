@@ -914,11 +914,4 @@ main li a:active,
   .about-shapes .shape { opacity: 0.18; }
 }
 
-/* Žmonėms, kurie nenori animacijų */
-@media (prefers-reduced-motion: reduce) {
-  .xp-bar-fill,
-  .services.section,
-  .about-shapes .shape {
-    animation: none;
-  }
-}
+
